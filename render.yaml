@@ -1,0 +1,24 @@
+# One-click deploy on Render (https://render.com): New + > Blueprint > pick this repo.
+services:
+  - type: web
+    name: mindhaven
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt PyMySQL psycopg2-binary
+    startCommand: gunicorn wsgi:app --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /healthz
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MESSAGE_ENCRYPTION_KEY   # paste a Fernet key (see README) - required so messages survive restarts
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL            # use a managed Postgres/MySQL URL; SQLite on free tier is wiped on redeploy
+        sync: false

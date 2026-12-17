@@ -1,0 +1,6 @@
+.env
+instance/
+.git
+__pycache__
+tests
+*.pkl

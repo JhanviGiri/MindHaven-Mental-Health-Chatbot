@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+instance/
+*.db
+*.sqlite3
+*.key
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.pkl
+!ml/.gitkeep
+confusion_matrix.png
+predictions.csv
+.DS_Store
